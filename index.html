@@ -167,13 +167,17 @@
   .hero .marketing-link { margin-top: 24px; }
   .marketing-signup { max-width: 560px; margin: auto; text-align: left; }
   .marketing-signup label:not([hidden]) { display: block; margin: 16px 0; }
-  .marketing-signup input:not([type=checkbox]), .marketing-signup textarea {
+  .marketing-signup input:not([type=checkbox]), .marketing-signup textarea, .marketing-signup select {
     display: block; width: 100%; margin-top: 6px; padding: 10px 12px;
     border: 1px solid #777; border-radius: 6px; background: var(--charcoal);
     color: inherit; font: inherit;
   }
   .marketing-signup textarea { resize: vertical; }
-  .marketing-signup fieldset { padding: 0; border: 0; }
+  .marketing-signup fieldset { min-width: 0; margin: 0 0 20px; padding: 12px 16px 6px; border: 1px solid #777; border-radius: 8px; }
+  .marketing-signup legend { padding: 0 6px; color: var(--gold-light); font-weight: bold; }
+  .marketing-signup .intake-hint { margin: 0 0 8px; }
+  .marketing-signup summary { cursor: pointer; margin-bottom: 12px; }
+  .marketing-signup details { margin-bottom: 16px; }
   .marketing-signup fieldset label:not([hidden]) { margin: 8px 0; }
   .marketing-signup button { margin-top: 8px; border: 0; cursor: pointer; }
   .marketing-signup button:disabled { opacity: .65; cursor: wait; }
@@ -374,25 +378,134 @@
   <div class="container">
     <h2 id="marketing-title">Website Creation &amp; Marketing</h2>
     <p>Help local customers find your business and request an estimate. We build or refresh your website, set up or improve your Google Business Profile, and can launch Google Ads for the services you want to sell. You keep control of your accounts and can manage them yourself or have us handle ongoing updates and campaigns.</p>
+    <p>Tell Kevin about your business so he can come to the first call with specific ideas. Fields marked optional can be skipped.</p>
     <form class="marketing-signup" id="marketing-signup" action="https://api.web3forms.com/submit" method="post">
       <input type="hidden" name="access_key" value="31cccd24-bca1-424e-88d7-62ebb6dc35ea">
       <input type="hidden" name="subject" value="GBGS website and marketing signup">
       <input type="hidden" name="from_name" value="GBGS Website &amp; Marketing">
       <label hidden>Leave this blank <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
-      <label>Your name <input name="name" autocomplete="name" maxlength="100" required></label>
-      <label>Business name <input name="business" autocomplete="organization" maxlength="120" required></label>
-      <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-      <label>Phone (optional) <input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
       <fieldset>
-        <legend>What do you need help with?</legend>
+        <legend>Your business</legend>
+        <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Business name<input name="business" autocomplete="organization" maxlength="120" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Phone (optional)<input name="Phone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label>Business stage
+          <select name="Business stage" required>
+            <option value="">Select one</option>
+            <option>Planning to launch</option>
+            <option>Just launched</option>
+            <option>Established business</option>
+          </select>
+        </label>
+        <label>Main city and areas you serve<input name="Service area" maxlength="200" placeholder="Marion, NC and nearby towns" required></label>
+      </fieldset>
+      <fieldset>
+        <legend>What you want to accomplish</legend>
+        <p class="intake-hint">Select all that apply.</p>
         <label><input type="checkbox" name="services" value="Website creation or refresh"> Website creation or refresh</label>
         <label><input type="checkbox" name="services" value="Google Business Profile"> Google Business Profile</label>
         <label><input type="checkbox" name="services" value="Google Ads"> Google Ads</label>
         <label><input type="checkbox" name="services" value="Ongoing management"> Ongoing management</label>
+        <label><input type="checkbox" name="services" value="Help me decide"> Help me decide</label>
+        <label>Which products or services do you most want to sell?<textarea name="Priority services" rows="2" maxlength="600" placeholder="Example: Retaining walls and drainage work" required></textarea></label>
+        <label>Who is your ideal customer? (optional)<textarea name="Ideal customer" rows="2" maxlength="600" placeholder="Example: Homeowners within 30 miles of Marion"></textarea></label>
+        <label>What result matters most?
+          <select name="Primary goal" required>
+            <option value="">Select one</option>
+            <option>More calls or quote requests</option>
+            <option>More appointments or bookings</option>
+            <option>More online sales</option>
+            <option>Launch a new business</option>
+            <option>Improve how my business appears online</option>
+            <option>Something else</option>
+            <option>Help me decide</option>
+          </select>
+        </label>
+        <label>What would make this project a win for you? (optional)<textarea name="Success target" rows="2" maxlength="600" placeholder="Example: Five additional qualified estimate requests a month"></textarea></label>
       </fieldset>
-      <label>What would you like to get more calls about? (optional)
-        <textarea name="goal" rows="3" maxlength="1000"></textarea>
-      </label>
+      <fieldset>
+        <legend>What you have today</legend>
+        <label>Current website (optional)<input name="Website" inputmode="url" maxlength="300" placeholder="yourbusiness.com"></label>
+        <label>Google Business Profile status
+          <select name="Profile status" required>
+            <option value="">Select one</option>
+            <option>Live and I can manage it</option>
+            <option>Listed but I cannot manage it</option>
+            <option>I do not have one</option>
+            <option>I’m not sure</option>
+          </select>
+        </label>
+        <label>Google Maps listing link (optional)<input name="Google Maps listing" inputmode="url" maxlength="500" placeholder="Paste your listing link"></label>
+        <label>Google Ads status (optional)
+          <select name="Ads status">
+            <option value="">Select one</option>
+            <option>Running now</option>
+            <option>Ran ads in the past</option>
+            <option>Never run ads</option>
+            <option>I’m not sure</option>
+          </select>
+        </label>
+        <label>What do you already have for the website? (optional)
+          <select name="Website materials">
+            <option value="">Select one</option>
+            <option>Logo and photos ready</option>
+            <option>Some materials ready</option>
+            <option>I need help gathering materials</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Timing and budget</legend>
+        <label>When would you like to start?
+          <select name="Start timeframe" required>
+            <option value="">Select one</option>
+            <option>As soon as possible</option>
+            <option>Within 30 days</option>
+            <option>In 1 to 3 months</option>
+            <option>Just exploring</option>
+          </select>
+        </label>
+        <label>One-time project budget
+          <select name="Setup budget" required>
+            <option value="">Select one</option>
+            <option>Under $1,000</option>
+            <option>$1,000 to $2,499</option>
+            <option>$2,500 to $4,999</option>
+            <option>$5,000 or more</option>
+            <option>I need help setting a budget</option>
+          </select>
+        </label>
+        <label>Monthly ad budget paid to Google (optional)
+          <select name="Monthly ad spend">
+            <option value="">Select one</option>
+            <option>Under $500</option>
+            <option>$500 to $999</option>
+            <option>$1,000 to $1,999</option>
+            <option>$2,000 or more</option>
+            <option>I need help setting a budget</option>
+          </select>
+        </label>
+        <label>Who should manage things after launch?
+          <select name="Ongoing support" required>
+            <option value="">Select one</option>
+            <option>I want to manage it after a walkthrough</option>
+            <option>I’d like GBGS to manage it</option>
+            <option>Help me decide</option>
+          </select>
+        </label>
+      </fieldset>
+      <details>
+        <summary>Share more about your sales and lead follow-up (optional)</summary>
+      <fieldset>
+        <legend>Sales and lead follow-up</legend>
+        <label>Where do most customers come from today?<textarea name="Current lead sources" rows="2" maxlength="600" placeholder="Example: Referrals, Google Maps, yard signs"></textarea></label>
+        <label>How many inquiries do you get in a typical month?<input name="Current monthly inquiries" inputmode="numeric" maxlength="35"></label>
+        <label>What is a typical sale or job worth?<input name="Typical sale value" maxlength="70" placeholder="Example: $2,000 to $5,000"></label>
+        <label>Who handles new inquiries, and how soon do they respond?<textarea name="Lead follow-up" rows="2" maxlength="600" placeholder="Example: I return calls at the end of the day"></textarea></label>
+        <label>Anything else Kevin should know before calling?<textarea name="Other notes" rows="2" maxlength="600" placeholder="Example: Seasonality, capacity, or what you’ve tried before"></textarea></label>
+      </fieldset>
+      </details>
       <button class="button" type="submit">Request a consultation</button>
       <div id="marketing-error" role="alert" hidden>
         Your request could not be sent. Try again or <a href="mailto:kevin@greenspanbusinessgrowthsystems.com?subject=Website%20and%20marketing%20request">email Kevin</a>.
@@ -456,7 +569,10 @@
       if (button.disabled) return;
       var fields = new FormData(form);
       var request = Object.fromEntries(fields);
-      request.services = fields.getAll('services').join(', ');
+      request.services = fields.getAll('services').join(', ') || 'Not selected';
+      Object.keys(request).forEach(function (key) {
+        if (request[key] === '') delete request[key];
+      });
       request.replyto = request.email;
       button.disabled = true;
       button.textContent = 'Sending…';
