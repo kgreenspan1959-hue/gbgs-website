@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>See FieldStake HVAC in Action | Greenspan Business Growth Systems</title>
+<meta name="description" content="Watch the one-minute demo of FieldStake HVAC, then tell Kevin Greenspan where your shop loses the most time.">
+<meta property="og:title" content="See FieldStake HVAC in action">
+<meta property="og:description" content="Quotes from the driveway, signatures on the customer's phone, and the office ready to bill. Watch the demo.">
+<meta property="og:image" content="https://www.greenspanbusinessgrowthsystems.com/hvac-demo/poster.jpg">
+<meta property="og:type" content="website">
+<style>
+:root{--black:#0a0a0f;--charcoal:#16161d;--panel:#1d1d26;--gold:#c9a227;--gold-light:#e6c44d;--gold-dim:rgba(201,162,39,.16);--white:#f4f4f4;--gray:#9a9aa8;--line:#2c2c38;--bad:#ff8a7a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--black);color:var(--white)}
+body{font:17px/1.6 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--gold-light)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header img{height:46px;width:auto;display:block}
+header .call{font-size:15px;color:var(--gray);text-decoration:none}
+header .call b{color:var(--white)}
+h1{font:700 clamp(30px,5vw,46px)/1.15 Georgia,"Times New Roman",serif;margin:26px 0 10px}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{color:var(--gray);font-size:clamp(16px,2.2vw,19px);max-width:720px;margin:0 0 22px}
+.player{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;border:0;width:100%;cursor:pointer;
+  background:linear-gradient(180deg,rgba(10,10,15,.15),rgba(10,10,15,.55));color:var(--white);font:600 18px/1.2 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.play .btn-circle{width:96px;height:96px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(201,162,39,.45)}
+.play .btn-circle svg{width:38px;height:38px;margin-left:6px}
+.play[hidden]{display:none}
+.under{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 2px 0;font-size:14px;color:var(--gray)}
+.under button{background:none;border:0;color:var(--gold-light);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 6px}
+.points div{background:var(--charcoal);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.points b{display:block;color:var(--gold-light);font-size:15px;margin-bottom:4px}
+.points span{color:var(--gray);font-size:15px}
+@media (max-width:720px){.points{grid-template-columns:1fr}}
+/* the intake form: slides up when the demo ends */
+#intake{margin:34px 0 10px;background:var(--charcoal);border:1px solid var(--gold-dim);border-radius:16px;padding:26px 24px;scroll-margin-top:16px}
+#intake[hidden]{display:none}
+#intake.show{animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#intake h2{font:700 clamp(24px,3.6vw,32px)/1.2 Georgia,"Times New Roman",serif;margin:0 0 6px}
+#intake .sub{color:var(--gray);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.full{grid-column:1/-1}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:var(--white)}
+label .opt{font-weight:400;color:var(--gray)}
+input,select,textarea{width:100%;background:var(--panel);color:var(--white);border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:16px/1.4 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+legend{font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+@media (max-width:640px){.checks{grid-template-columns:1fr}}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;margin:0;color:var(--white);cursor:pointer}
+.checks input{width:18px;height:18px;margin:3px 0 0;flex:0 0 auto;accent-color:var(--gold)}
+.send{margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.send button{background:var(--gold);color:#111;border:0;border-radius:10px;padding:14px 26px;font:700 17px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;cursor:pointer}
+.send button:hover{background:var(--gold-light)}
+.send button[disabled]{opacity:.6;cursor:wait}
+.send .or{color:var(--gray);font-size:15px}
+#formMsg{margin-top:12px;font-size:15px;min-height:1em}
+#formMsg.err{color:var(--bad)}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.thanks{text-align:left}
+.thanks h2{color:var(--gold-light)}
+footer{color:var(--gray);font-size:13px;padding:30px 0 40px;border-top:1px solid var(--line);margin-top:34px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="/"><img src="gbgs-logo.png" alt="Greenspan Business Growth Systems"></a>
+    <a class="call" href="tel:+18286913551">Talk to Kevin: <b>(828) 691-3551</b></a>
+  </header>
+
+  <h1>Less chasing paper. <em>More time on the work.</em></h1>
+  <p class="lede">See how an HVAC shop quotes from the driveway, gets signatures on the customer's phone, and has the office ready to bill, all in one place. The demo is about a minute long.</p>
+
+  <div class="player">
+    <video id="demo" preload="metadata" playsinline poster="poster.jpg">
+      <source src="hvac-portal-demo.mp4" type="video/mp4">
+      <track kind="captions" src="hvac-portal-demo.vtt" srclang="en" label="English" default>
+    </video>
+    <button class="play" id="playBtn" type="button" aria-label="Play the demo">
+      <span class="btn-circle"><svg viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+      <span>Watch the demo</span>
+    </button>
+  </div>
+  <div class="under">
+    <span>FieldStake HVAC demo. Screens show a fictional demo company. Sound on for the narration; captions are included. <a href="/hvac/">More about FieldStake HVAC</a></span>
+    <button type="button" id="skip">Skip to the form</button>
+  </div>
+
+  <div class="points">
+    <div><b>Quotes on site</b><span>Service tickets and install proposals the customer approves from a link.</span></div>
+    <div><b>Office ready to bill</b><span>Completed tickets go straight to the office with everything needed to invoice.</span></div>
+    <div><b>Know what each job made</b><span>Job cost against budget, crew time cards and department reports.</span></div>
+  </div>
+
+  <section id="intake" hidden aria-live="polite">
+    <form id="intakeForm" action="https://formspree.io/f/xbgydvlz" method="POST">
+      <h2>Where is your shop losing time?</h2>
+      <p class="sub">Tell Kevin a little about your business. He'll follow up personally to talk through what you'd like built or fixed. No obligation.</p>
+      <input type="hidden" name="_subject" value="New HVAC demo intake">
+      <input type="hidden" name="source" value="hvac-demo page">
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <div class="grid">
+        <div><label for="f_name">Your name</label><input id="f_name" name="name" autocomplete="name" required></div>
+        <div><label for="f_company">Company</label><input id="f_company" name="company" autocomplete="organization" required></div>
+        <div><label for="f_phone">Phone</label><input id="f_phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div><label for="f_email">Email</label><input id="f_email" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="f_trade">Your trade</label>
+          <select id="f_trade" name="trade" required>
+            <option value="">Choose one</option><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Landscaping / hardscape</option><option>General contracting</option><option>Other trade</option>
+          </select></div>
+        <div><label for="f_size">How many people on your team?</label>
+          <select id="f_size" name="team_size" required>
+            <option value="">Choose one</option><option>Just me</option><option>2 to 5</option><option>6 to 15</option><option>16 to 40</option><option>More than 40</option>
+          </select></div>
+        <fieldset class="full">
+          <legend>Where does your business lose the most time right now? <span class="opt" style="font-weight:400;color:var(--gray)">(tick all that apply)</span></legend>
+          <div class="checks">
+            <label><input type="checkbox" name="friction" value="Writing quotes and proposals"> Writing quotes and proposals</label>
+            <label><input type="checkbox" name="friction" value="Getting customers to approve and sign"> Getting customers to approve and sign</label>
+            <label><input type="checkbox" name="friction" value="Scheduling and dispatch"> Scheduling and dispatch</label>
+            <label><input type="checkbox" name="friction" value="Paperwork and billing"> Paperwork and billing</label>
+            <label><input type="checkbox" name="friction" value="Time cards and payroll"> Time cards and payroll</label>
+            <label><input type="checkbox" name="friction" value="Following up with customers"> Following up with customers</label>
+            <label><input type="checkbox" name="friction" value="Knowing what each job really made"> Knowing what each job really made</label>
+            <label><input type="checkbox" name="friction" value="Maintenance agreements"> Maintenance agreements</label>
+            <label><input type="checkbox" name="friction" value="Something else"> Something else</label>
+          </div>
+        </fieldset>
+        <div class="full"><label for="f_help">What would you most like help building or fixing? <span class="opt">(in your own words)</span></label>
+          <textarea id="f_help" name="help_with" required placeholder="For example: My techs write quotes on paper and the office retypes them. I never know if a job made money until the end of the month."></textarea></div>
+        <div class="full"><label for="f_when">Best time to reach you <span class="opt">(optional)</span></label><input id="f_when" name="best_time" placeholder="e.g. weekday mornings, after 4 PM"></div>
+      </div>
+      <div class="send">
+        <button type="submit" id="sendBtn">Send to Kevin</button>
+        <span class="or">or call <a href="tel:+18286913551">(828) 691-3551</a></span>
+      </div>
+      <div id="formMsg" role="status"></div>
+    </form>
+  </section>
+
+  <footer>Greenspan Business Growth Systems · Strategy First | Technology Second | Growth Always · <a href="/">greenspanbusinessgrowthsystems.com</a></footer>
+</div>
+
+<script>
+(function(){
+  var v=document.getElementById('demo'), play=document.getElementById('playBtn'), box=document.getElementById('intake'),
+      form=document.getElementById('intakeForm'), msg=document.getElementById('formMsg'), btn=document.getElementById('sendBtn');
+  function showForm(scroll){
+    if(!box.hidden) { if(scroll) box.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    box.hidden=false; box.classList.add('show');
+    if(scroll) setTimeout(function(){ box.scrollIntoView({behavior:'smooth',block:'start'}); },60);
+  }
+  play.addEventListener('click',function(){ play.hidden=true; v.controls=true; var p=v.play(); if(p&&p.catch) p.catch(function(){ play.hidden=false; }); });
+  v.addEventListener('ended',function(){ try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){} showForm(true); });
+  if(v.webkitExitFullscreen){ v.addEventListener('ended',function(){ try{ v.webkitExitFullscreen(); }catch(e){} }); }
+  document.getElementById('skip').addEventListener('click',function(){ showForm(true); });
+  if(location.hash==='#form') showForm(false);
+
+  form.addEventListener('submit',function(e){
+    if(form.action.indexOf('FORMSPREE_FORM_ID')>-1){ e.preventDefault(); msg.className='err'; msg.textContent='This form is not connected yet. Please call (828) 691-3551.'; return; }
+    if(!window.fetch || !window.FormData) return;   // old browsers: a normal post still works
+    e.preventDefault(); msg.className=''; msg.textContent='Sending…'; btn.disabled=true;
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+      .then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ return {ok:r.ok,d:d}; }); })
+      .then(function(res){
+        if(res.ok){
+          box.innerHTML='<div class="thanks"><h2>Thanks, it\'s on its way to Kevin.</h2><p class="sub">He\'ll reach out to you personally. If it\'s urgent, call <a href="tel:+18286913551">(828) 691-3551</a>.</p></div>';
+          box.scrollIntoView({behavior:'smooth',block:'start'});
+        } else {
+          var why=(res.d&&res.d.errors&&res.d.errors.map(function(x){return x.message;}).join(' '))||'Something went wrong.';
+          msg.className='err'; msg.textContent=why+' Please try again, or call (828) 691-3551.'; btn.disabled=false;
+        }
+      })
+      .catch(function(){ msg.className='err'; msg.textContent='No connection right now. Please try again, or call (828) 691-3551.'; btn.disabled=false; });
+  });
+})();
+</script>
+</body>
+</html>
