@@ -18,8 +18,10 @@ a{color:var(--gold-light)}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
 header{padding:22px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 header img{height:46px;width:auto;display:block}
-header .call{font-size:15px;color:var(--gray);text-decoration:none}
-header .call b{color:var(--white)}
+header .book{background:var(--gold);color:#111;text-decoration:none;font-weight:700;font-size:15px;padding:10px 18px;border-radius:9px}
+header .book:hover{background:var(--gold-light)}
+.bigbook{display:inline-block;margin-top:6px;background:var(--gold);color:#111;text-decoration:none;font-weight:700;font-size:18px;padding:14px 26px;border-radius:10px}
+.bigbook:hover{background:var(--gold-light)}
 h1{font:700 clamp(30px,5vw,46px)/1.15 Georgia,"Times New Roman",serif;margin:26px 0 10px}
 h1 em{font-style:normal;color:var(--gold)}
 .lede{color:var(--gray);font-size:clamp(16px,2.2vw,19px);max-width:720px;margin:0 0 22px}
@@ -75,7 +77,7 @@ footer{color:var(--gray);font-size:13px;padding:30px 0 40px;border-top:1px solid
 <div class="wrap">
   <header>
     <a href="/"><img src="gbgs-logo.png" alt="Greenspan Business Growth Systems"></a>
-    <a class="call" href="tel:+18286913551">Talk to Kevin: <b>(828) 691-3551</b></a>
+    <a class="book" href="https://calendar.app.google/cv6NLbZmGn41pkzL7" target="_blank" rel="noopener">Book a call with Kevin</a>
   </header>
 
   <h1>Less chasing paper. <em>More time on the work.</em></h1>
@@ -142,7 +144,7 @@ footer{color:var(--gray);font-size:13px;padding:30px 0 40px;border-top:1px solid
       </div>
       <div class="send">
         <button type="submit" id="sendBtn">Send to Kevin</button>
-        <span class="or">or call <a href="tel:+18286913551">(828) 691-3551</a></span>
+        <span class="or">or <a href="https://calendar.app.google/cv6NLbZmGn41pkzL7" target="_blank" rel="noopener">book a 30-minute call</a> instead</span>
       </div>
       <div id="formMsg" role="status"></div>
     </form>
@@ -167,21 +169,21 @@ footer{color:var(--gray);font-size:13px;padding:30px 0 40px;border-top:1px solid
   if(location.hash==='#form') showForm(false);
 
   form.addEventListener('submit',function(e){
-    if(form.action.indexOf('FORMSPREE_FORM_ID')>-1){ e.preventDefault(); msg.className='err'; msg.textContent='This form is not connected yet. Please call (828) 691-3551.'; return; }
+    if(form.action.indexOf('FORMSPREE_FORM_ID')>-1){ e.preventDefault(); msg.className='err'; msg.textContent='This form is not connected yet. Please use Book a call at the top of the page.'; return; }
     if(!window.fetch || !window.FormData) return;   // old browsers: a normal post still works
     e.preventDefault(); msg.className=''; msg.textContent='Sending…'; btn.disabled=true;
     fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
       .then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ return {ok:r.ok,d:d}; }); })
       .then(function(res){
         if(res.ok){
-          box.innerHTML='<div class="thanks"><h2>Thanks, it\'s on its way to Kevin.</h2><p class="sub">He\'ll reach out to you personally. If it\'s urgent, call <a href="tel:+18286913551">(828) 691-3551</a>.</p></div>';
+          box.innerHTML='<div class="thanks"><h2>Thanks, it\'s on its way to Kevin.</h2><p class="sub">Want to skip the back-and-forth? Pick a time that works for you:</p><a class="bigbook" href="https://calendar.app.google/cv6NLbZmGn41pkzL7" target="_blank" rel="noopener">Book a 30-minute call with Kevin</a></div>';
           box.scrollIntoView({behavior:'smooth',block:'start'});
         } else {
           var why=(res.d&&res.d.errors&&res.d.errors.map(function(x){return x.message;}).join(' '))||'Something went wrong.';
-          msg.className='err'; msg.textContent=why+' Please try again, or call (828) 691-3551.'; btn.disabled=false;
+          msg.className='err'; msg.textContent=why+' Please try again, or use Book a call at the top of the page.'; btn.disabled=false;
         }
       })
-      .catch(function(){ msg.className='err'; msg.textContent='No connection right now. Please try again, or call (828) 691-3551.'; btn.disabled=false; });
+      .catch(function(){ msg.className='err'; msg.textContent='No connection right now. Please try again, or use Book a call at the top of the page.'; btn.disabled=false; });
   });
 })();
 </script>
