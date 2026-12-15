@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google tag (GBGS website, GA4) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TDHTZ9LV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>See FieldStake HVAC in Action | Greenspan Business Growth Systems</title>
@@ -9,17 +16,23 @@
 <meta property="og:description" content="Quotes from the driveway, signatures on the customer's phone, and the office ready to bill. Watch the demo.">
 <meta property="og:image" content="https://www.greenspanbusinessgrowthsystems.com/hvac-demo/poster.jpg">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Greenspan Business Growth Systems">
+<meta property="og:url" content="https://www.greenspanbusinessgrowthsystems.com/hvac-demo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.greenspanbusinessgrowthsystems.com/hvac-demo/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
 <style>
 :root{--black:#0a0a0f;--charcoal:#16161d;--panel:#1d1d26;--gold:#c9a227;--gold-light:#e6c44d;--gold-dim:rgba(201,162,39,.16);--white:#f4f4f4;--gray:#9a9aa8;--line:#2c2c38;--bad:#ff8a7a}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--black);color:var(--white)}
-body{font:17px/1.6 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+body{font:17px/1.65 Georgia,'Times New Roman',serif}
 a{color:var(--gold-light)}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
 header{padding:22px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 header img{height:46px;width:auto;display:block}
 header .book{background:var(--gold);color:#111;text-decoration:none;font-weight:700;font-size:15px;padding:10px 18px;border-radius:9px}
 header .book:hover{background:var(--gold-light)}
+@media (max-width:720px){header .book{display:none}} /* the menu above carries Book a call on phones */
 .bigbook{display:inline-block;margin-top:6px;background:var(--gold);color:#111;text-decoration:none;font-weight:700;font-size:18px;padding:14px 26px;border-radius:10px}
 .bigbook:hover{background:var(--gold-light)}
 h1{font:700 clamp(30px,5vw,46px)/1.15 Georgia,"Times New Roman",serif;margin:26px 0 10px}
@@ -71,9 +84,22 @@ legend{font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
 .thanks{text-align:left}
 .thanks h2{color:var(--gold-light)}
 footer{color:var(--gray);font-size:13px;padding:30px 0 40px;border-top:1px solid var(--line);margin-top:34px}
+
+  /* Site menu (2026-12-14) */
+  .site-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 22px; padding:10px 14px; background:#07070b; border-bottom:1px solid rgba(201,162,39,0.16); font-family: Georgia, 'Times New Roman', serif; font-size:0.9rem; letter-spacing:0.03em; line-height:1.4; }
+  .site-nav a { color:#b9b9c6; text-decoration:none; padding:7px 2px; white-space:nowrap; }
+  .site-nav a:hover, .site-nav a[aria-current="page"] { color:#e6c44d; }
+  .site-nav a.nav-book { color:#e6c44d; font-weight:bold; }
 </style>
 </head>
 <body>
+<nav class="site-nav" aria-label="Site">
+  <a href="/">Home</a>
+  <a href="https://app.fieldstake.com" target="_blank" rel="noopener">Outdoor trades</a>
+  <a href="/hvac/">Heating &amp; air</a>
+  <a href="/marketing/">Websites &amp; marketing</a>
+  <a class="nav-book" href="https://calendar.app.google/cv6NLbZmGn41pkzL7" target="_blank" rel="noopener">Book a call</a>
+</nav>
 <div class="wrap">
   <header>
     <a href="/"><img src="gbgs-logo.png" alt="Greenspan Business Growth Systems"></a>
@@ -144,7 +170,7 @@ footer{color:var(--gray);font-size:13px;padding:30px 0 40px;border-top:1px solid
       </div>
       <div class="send">
         <button type="submit" id="sendBtn">Send to Kevin</button>
-        <span class="or">or <a href="https://calendar.app.google/cv6NLbZmGn41pkzL7" target="_blank" rel="noopener">book a 30-minute call</a> instead</span>
+        <span class="or">or <a href="https://calendar.app.google/cv6NLbZmGn41pkzL7" target="_blank" rel="noopener">book a 15-minute call</a> instead</span>
       </div>
       <div id="formMsg" role="status"></div>
     </form>
@@ -162,7 +188,9 @@ footer{color:var(--gray);font-size:13px;padding:30px 0 40px;border-top:1px solid
     box.hidden=false; box.classList.add('show');
     if(scroll) setTimeout(function(){ box.scrollIntoView({behavior:'smooth',block:'start'}); },60);
   }
-  play.addEventListener('click',function(){ play.hidden=true; v.controls=true; var p=v.play(); if(p&&p.catch) p.catch(function(){ play.hidden=false; }); });
+  function ev(n,p){ try{ gtag('event',n,p||{}); }catch(e){} }
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('a[href*="calendar.app.google"]'); if(b) ev('book_click',{page:location.pathname}); });
+  play.addEventListener('click',function(){ ev('video_play',{video_title:'HVAC portal demo'}); play.hidden=true; v.controls=true; var p=v.play(); if(p&&p.catch) p.catch(function(){ play.hidden=false; }); });
   v.addEventListener('ended',function(){ try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){} showForm(true); });
   if(v.webkitExitFullscreen){ v.addEventListener('ended',function(){ try{ v.webkitExitFullscreen(); }catch(e){} }); }
   document.getElementById('skip').addEventListener('click',function(){ showForm(true); });
@@ -176,7 +204,8 @@ footer{color:var(--gray);font-size:13px;padding:30px 0 40px;border-top:1px solid
       .then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ return {ok:r.ok,d:d}; }); })
       .then(function(res){
         if(res.ok){
-          box.innerHTML='<div class="thanks"><h2>Thanks, it\'s on its way to Kevin.</h2><p class="sub">Want to skip the back-and-forth? Pick a time that works for you:</p><a class="bigbook" href="https://calendar.app.google/cv6NLbZmGn41pkzL7" target="_blank" rel="noopener">Book a 30-minute call with Kevin</a></div>';
+          ev('demo_intake_request');
+          box.innerHTML='<div class="thanks"><h2>Thanks, it\'s on its way to Kevin.</h2><p class="sub">Want to skip the back-and-forth? Pick a time that works for you:</p><a class="bigbook" href="https://calendar.app.google/cv6NLbZmGn41pkzL7" target="_blank" rel="noopener">Book a 15-minute call with Kevin</a></div>';
           box.scrollIntoView({behavior:'smooth',block:'start'});
         } else {
           var why=(res.d&&res.d.errors&&res.d.errors.map(function(x){return x.message;}).join(' '))||'Something went wrong.';
