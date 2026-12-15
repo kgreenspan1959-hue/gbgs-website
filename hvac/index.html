@@ -12,6 +12,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FieldStake HVAC, for heating and air shop owners — Greenspan Business Growth Systems</title>
 <meta name="description" content="One system for an HVAC shop's quotes, time cards and job costing, built with a working heating and air company and set up around how your shop runs.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="canonical" href="https://www.greenspanbusinessgrowthsystems.com/hvac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Greenspan Business Growth Systems">
+<meta property="og:title" content="Get the office side of your HVAC shop off paper">
+<meta property="og:description" content="FieldStake HVAC: quotes, time cards and job costing in one system, built with a working heating and air company.">
+<meta property="og:url" content="https://www.greenspanbusinessgrowthsystems.com/hvac/">
+<meta property="og:image" content="https://www.greenspanbusinessgrowthsystems.com/assets/og-hvac.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --black: #0a0a0f;
@@ -148,6 +159,14 @@
   }
   footer a { color: var(--gray); }
   html { scroll-behavior: smooth; }
+
+  /* Site menu (2026-12-14) */
+  .site-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 22px; padding:10px 14px; background:#07070b; border-bottom:1px solid rgba(201,162,39,0.16); font-family: Georgia, 'Times New Roman', serif; font-size:0.9rem; letter-spacing:0.03em; line-height:1.4; }
+  .site-nav a { color:#b9b9c6; text-decoration:none; padding:7px 2px; white-space:nowrap; }
+  .site-nav a:hover, .site-nav a[aria-current="page"] { color:#e6c44d; }
+  .site-nav a.nav-book { color:#e6c44d; font-weight:bold; }
+  .demo-link { text-align: center; margin-top: 18px; font-size: 1.02rem; }
+  .demo-link a { color: var(--gold-light); }
   .req {
     max-width: 580px; margin: 30px auto 0; text-align: left;
     background: var(--charcoal); border: 1px solid var(--gold); border-radius: 10px;
@@ -195,6 +214,14 @@
 </style>
 </head>
 <body>
+
+<nav class="site-nav" aria-label="Site">
+  <a href="/">Home</a>
+  <a href="https://app.fieldstake.com" target="_blank" rel="noopener">Outdoor trades</a>
+  <a href="/hvac/" aria-current="page">Heating &amp; air</a>
+  <a href="/marketing/">Websites &amp; marketing</a>
+  <a class="nav-book" href="https://calendar.app.google/cv6NLbZmGn41pkzL7" target="_blank" rel="noopener">Book a call</a>
+</nav>
 
 <header class="top">
   <a href="/"><img src="logo.png" alt="Greenspan Business Growth Systems"></a>
@@ -264,6 +291,7 @@
       <span class="len">Watch &middot; 1:12</span>
     </div>
     <div class="vidnote center">The three problems in one minute, from me to you. The screens show a demonstration company with fictional data.</div>
+    <p class="demo-link"><a href="/hvac-demo/" id="demo-link">Watch the one-minute demo of the screens →</a></p>
   </div>
 </section>
 
@@ -342,7 +370,7 @@
         <p>Kevin Greenspan &middot; <a href="tel:+18286913551" id="call-done">(828) 691-3551</a></p>
       </div>
     </div>
-    <div class="note">Or call Kevin at <a href="tel:+18286913551" id="call-bottom">(828) 691-3551</a> &middot; <a href="mailto:kevin@greenspanbusinessgrowthsystems.com?subject=15-minute%20walkthrough%20for%20my%20HVAC%20shop" id="mail-bottom">kevin@greenspanbusinessgrowthsystems.com</a></div>
+    <div class="note">Or call Kevin at <a href="tel:+18286913551" id="call-bottom">(828) 691-3551</a> &middot; <a href="mailto:kevin@greenspanbusinessgrowthsystems.com?subject=15-minute%20walkthrough%20for%20my%20HVAC%20shop" id="mail-bottom">kevin@greenspanbusinessgrowthsystems.com</a> &middot; <a href="https://calendar.app.google/cv6NLbZmGn41pkzL7" target="_blank" rel="noopener" id="book-bottom">or pick a time on my calendar</a></div>
   </div>
 </section>
 
@@ -359,6 +387,10 @@
     if (a) { gtag('event', 'walkthrough_click', { button_position: a.id }); }
     var c = e.target.closest('a[href^="tel:"]');
     if (c) { gtag('event', 'call_click', { button_position: c.id }); }
+    var b = e.target.closest('a[href*="calendar.app.google"]');
+    if (b) { gtag('event', 'book_click', { page: location.pathname, button_position: b.id || 'menu' }); }
+    var d = e.target.closest('#demo-link');
+    if (d) { gtag('event', 'demo_link_click'); }
   });
   // Walkthrough request form: sends to Kevin's inbox, counts one GA4 event per request.
   (function () {
